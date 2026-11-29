@@ -50,11 +50,14 @@ func facts(_ profile: EnhanceProfile) -> PluginManifest.PromptProfile {
     case .recommended: .recommended
     case .optional: .optional
     }
+    // The tasks rewritten from the words alone (Fibo 2.0's edit instruction): Gaea sends an edit only for these.
+    let textOnly = profile.instructions.filter { $0.value.textOnly }.keys.compactMap { taskNames[$0] }.sorted()
     return PluginManifest.PromptProfile(
         id: profile.id, version: profile.version, title: profile.title, models: profile.models, policy: policy,
         tasks: profile.instructions.keys.compactMap { taskNames[$0] }.sorted(), structured: structured,
         suggestsSize: !profile.sizeFields.isEmpty, laysOutCanvas: profile.laysOutCanvas, large: profile.backbone == .large,
-        passThroughStructured: profile.passThrough.structured, detailedAtWords: profile.passThrough.detailedAtWords)
+        passThroughStructured: profile.passThrough.structured, detailedAtWords: profile.passThrough.detailedAtWords,
+        textOnlyTasks: textOnly.isEmpty ? nil : textOnly)
 }
 
 /// The helper: the prompt (a text input) rewritten with `profile` for `task`, `mode` `auto` or `always`, as the kit's
@@ -139,8 +142,8 @@ let params: JSONValue = [
 
 public let promptEnhancePlugin = GaeaPluginDefinition(
     id: "com.xocialize.gaea.prompt-enhance",
-    version: "0.1.3",
-    minGaea: "0.5.0",
+    version: "0.2.0",
+    minGaea: "1.9.0",
     team: "CFZS6RXUCP",
     repo: "https://github.com/xocialize-code/gaea-plugin-prompt-enhance",
     title: "Prompt enhancer",

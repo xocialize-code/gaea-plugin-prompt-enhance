@@ -33,11 +33,12 @@ gaea plugins add https://github.com/xocialize-code/gaea-plugin-prompt-enhance
 In Gaea, the image normalizer runs the rewrite before the image model, and reports it in
 `effective.model_params.prompt_enhancement`. `image.enhance_prompt` previews it without generating.
 
-- **Edits.** The backbones read text only, so through Gaea an edit's instruction goes as typed (`needs_vision`).
-  `fibo2` is the one profile that can rewrite an edit from the words alone, into the imperative form Fibo 2.0 was
-  trained on (`{"edit_instruction": "…"}`): the helper does it when called with `task: imageEdit`, but Gaea doesn't
-  call it for edits yet. That needs the manifest to say which tasks are text-only (`text_only_tasks`, GPP-1 §4.4,
-  GaeaPluginKit 0.16.0), which waits on mlx-qwen-llm-swift building with a newer engine.
+- **Edits.** The backbones read text only, so an edit's instruction goes as typed (`needs_vision`) for every profile
+  but one. `fibo2` rewrites an edit from the words alone, into the imperative form Fibo 2.0 was trained on
+  (`{"edit_instruction": "…"}`), and from 0.2.0 the manifest says so (`text_only_tasks`, GPP-1 §4.4). Gaea reads that
+  fact from 1.9.1, but through Gaea an edit's instruction still goes as typed: the image normalizer stops every edit
+  before it asks the enhancer, up to pixel-agency-normalizer 0.4.1.
+- **Needs Gaea 1.9.0.** 0.2.0 is on the fleet's mlx-swift 0.33 (mlx-engine-swift 0.83.0, mlx-qwen-llm-swift 0.7.0).
 - **Sampling.** Gaea sends `temperature` 0.7. A profile's own sampler wins where it sets one: `fibo2` runs at 0.2 and
   `moss-image` at 0.3, each with up to 4,096 tokens.
 

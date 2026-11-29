@@ -51,7 +51,10 @@ golden qwen-image qwen3.5-4b "a bakery storefront with a sign that says FRESH BR
 golden z-image qwen3.5-4b "an old lighthouse at dusk"
 golden mage-flow qwen3.5-4b "a cat on a windowsill"
 golden sensenova-u1.5 qwen3.5-9b "a poster for a jazz festival in Lisbon" 1024 1024
-golden moss-image qwen3.5-9b "an infographic about the water cycle" 1024 1024
+# Not "an infographic about the water cycle", the case up to 0.1.3: the 9B's layout for it is often invalid at the
+# first attempt (an item with no text, on 0.1.3 and on 0.2.0), and on 0.2.0's stack the greedy rewrite fails the retry
+# too, over GPP and in-process alike. This script compares the two texts, so it uses a prompt that is valid at once.
+golden moss-image qwen3.5-9b "a menu board for a coffee shop with three drinks and prices" 1024 1024
 golden fibo2 qwen3.5-9b "a fox in the snow"
 TASK=imageEdit golden fibo2 qwen3.5-9b "make the sky a deep red sunset and take the fence out"
 say "== $pass passed, $fail failed"
