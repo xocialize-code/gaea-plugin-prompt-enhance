@@ -27,8 +27,8 @@ gaea plugins add https://github.com/xocialize-code/gaea-plugin-prompt-enhance
 | `z-image` | z-image-turbo, z-image | optional (rewritten only with `prompt_enhance: on`) | 4B |
 | `mage-flow` | mage-flow, mage-flow-turbo | optional | 4B |
 | `sensenova-u1.5` | the SenseNova U1.5 models | recommended; answers Render JSON | 9B |
-| `moss-image` | moss-image-sft, moss-image-base | optional; answers a layout for a canvas | 9B |
-| `fibo2` | fibo-2-dev | recommended, at any length; answers one VGL caption (JSON, 2,900 to 6,200 characters) | 9B |
+| `moss-image` | moss-image-sft, moss-image-base | optional; answers a layout for a canvas (profile v4 from 0.2.1: blank optional fields are left out before the layout is checked) | 9B |
+| `fibo2` | fibo-2-dev, fibo-2-edit-turbo (from 0.2.1) | recommended, at any length; answers one VGL caption (JSON, 2,900 to 6,200 characters) | 9B |
 
 In Gaea, the image normalizer runs the rewrite before the image model, and reports it in
 `effective.model_params.prompt_enhancement`. `image.enhance_prompt` previews it without generating.
@@ -36,9 +36,10 @@ In Gaea, the image normalizer runs the rewrite before the image model, and repor
 - **Edits.** The backbones read text only, so an edit's instruction goes as typed (`needs_vision`) for every profile
   but one. `fibo2` rewrites an edit from the words alone, into the imperative form Fibo 2.0 was trained on
   (`{"edit_instruction": "…"}`), and from 0.2.0 the manifest says so (`text_only_tasks`, GPP-1 §4.4). Gaea reads that
-  fact from 1.9.1, but through Gaea an edit's instruction still goes as typed: the image normalizer stops every edit
-  before it asks the enhancer, up to pixel-agency-normalizer 0.4.1.
-- **Needs Gaea 1.9.0.** 0.2.0 is on the fleet's mlx-swift 0.33 (mlx-engine-swift 0.83.0, mlx-qwen-llm-swift 0.7.0).
+  fact from 1.9.1, and from Gaea 1.11.0 (pixel-agency-normalizer 0.5.1) the normalizer asks the enhancer for that
+  edit; up to 1.10.0 every edit's instruction goes as typed.
+- **Needs Gaea 1.9.0.** 0.2.1 is on prompt-enhance-kit-swift 0.9.0 and mlx-qwen-llm-swift 0.9.0, with mlx-engine-swift
+  no longer capped below 0.84.0 (resolved at 0.83.0, Gaea 1.13.0's engine) and the fleet's mlx-swift 0.33.2.
 - **Sampling.** Gaea sends `temperature` 0.7. A profile's own sampler wins where it sets one: `fibo2` runs at 0.2 and
   `moss-image` at 0.3, each with up to 4,096 tokens.
 

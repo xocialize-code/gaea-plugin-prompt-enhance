@@ -1,5 +1,5 @@
 {
-  "originHash" : "56114310eea705baf996dbee32d732697103420e9c31c8298be0b530f2f20722",
+  "originHash" : "f5344fee996e0debabffafe2687b044daf0a5112d2fe38b8242920386ac0c5f0",
   "pins" : [
     {
       "identity" : "designscaffold",
@@ -51,8 +51,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/xocialize/mlx-qwen-llm-swift.git",
       "state" : {
-        "revision" : "1a570f19133698491417102dc332113940b6aa6f",
-        "version" : "0.7.0"
+        "revision" : "02f0e327024aef2805d56b4a807d78e3d96b6943",
+        "version" : "0.9.0"
       }
     },
     {
@@ -78,8 +78,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/xocialize/prompt-enhance-kit-swift.git",
       "state" : {
-        "revision" : "b32e2b6f9435984670c5dcda73fedb6e6f78b173",
-        "version" : "0.8.1"
+        "revision" : "bade8966da07d90c45096da1dbbdcba30a71e5cc",
+        "version" : "0.9.0"
       }
     },
     {

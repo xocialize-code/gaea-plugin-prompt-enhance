@@ -142,7 +142,7 @@ let params: JSONValue = [
 
 public let promptEnhancePlugin = GaeaPluginDefinition(
     id: "com.xocialize.gaea.prompt-enhance",
-    version: "0.2.0",
+    version: "0.2.1",
     minGaea: "1.9.0",
     team: "CFZS6RXUCP",
     repo: "https://github.com/xocialize-code/gaea-plugin-prompt-enhance",
